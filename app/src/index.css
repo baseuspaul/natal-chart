@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 248 42% 5%;
+    --foreground: 45 30% 90%;
+    --card: 248 35% 8%;
+    --card-foreground: 45 30% 90%;
+    --popover: 248 35% 10%;
+    --popover-foreground: 45 30% 90%;
+    --primary: 41 52% 64%;
+    --primary-foreground: 248 42% 8%;
+    --secondary: 248 25% 13%;
+    --secondary-foreground: 45 25% 85%;
+    --muted: 248 22% 14%;
+    --muted-foreground: 245 14% 68%;
+    --accent: 248 25% 17%;
+    --accent-foreground: 41 52% 74%;
+    --destructive: 0 60% 55%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 248 22% 18%;
+    --input: 248 22% 24%;
+    --ring: 41 52% 64%;
+    --radius: 0.625rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    background-image:
+      radial-gradient(1px 1px at 12% 22%, rgba(217, 179, 108, 0.5) 50%, transparent 52%),
+      radial-gradient(1px 1px at 68% 8%, rgba(230, 225, 255, 0.4) 50%, transparent 52%),
+      radial-gradient(1.5px 1.5px at 85% 35%, rgba(217, 179, 108, 0.35) 50%, transparent 52%),
+      radial-gradient(1px 1px at 35% 65%, rgba(230, 225, 255, 0.28) 50%, transparent 52%),
+      radial-gradient(1px 1px at 55% 45%, rgba(217, 179, 108, 0.3) 50%, transparent 52%),
+      radial-gradient(1.5px 1.5px at 5% 80%, rgba(230, 225, 255, 0.25) 50%, transparent 52%),
+      radial-gradient(1px 1px at 92% 75%, rgba(217, 179, 108, 0.35) 50%, transparent 52%),
+      radial-gradient(1px 1px at 45% 12%, rgba(230, 225, 255, 0.3) 50%, transparent 52%);
+    background-attachment: fixed;
+  }
+  ::selection {
+    background: hsl(var(--primary) / 0.3);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
