@@ -8,8 +8,23 @@
 ```bash
 npm install
 npm run dev      # разработка
-npm run build    # продакшн-сборка в dist/
+npm run build    # обычная продакшн-сборка в dist/
 ```
+
+## Публикация
+
+Публичная версия: https://baseuspaul.github.io/natal-chart/
+Исходники: https://github.com/baseuspaul/natal-chart
+
+Для GitHub Pages нужна сборка с базовым путём репозитория:
+
+```bash
+npm run build -- --base=/natal-chart/
+```
+
+В Git Bash на Windows перед этой командой добавить `MSYS_NO_PATHCONV=1`,
+чтобы оболочка не превратила `/natal-chart/` в локальный путь. Содержимое `dist/`
+публикуется в корень ветки `gh-pages`.
 
 ## Структура
 

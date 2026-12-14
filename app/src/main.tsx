@@ -4,9 +4,12 @@ import { BrowserRouter } from 'react-router'
 import './index.css'
 import App from './App.tsx'
 
+// На GitHub Pages сайт живёт в подпути /natal-chart/, локально — в корне.
+const basename = import.meta.env.BASE_URL === './' ? '/' : import.meta.env.BASE_URL;
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <App />
     </BrowserRouter>
   </StrictMode>,
