@@ -13,18 +13,19 @@ npm run build    # обычная продакшн-сборка в dist/
 
 ## Публикация
 
-Публичная версия: https://baseuspaul.github.io/natal-chart/
+Публичная версия: https://натальная-карта.space/
 Исходники: https://github.com/baseuspaul/natal-chart
 
-Для GitHub Pages нужна сборка с базовым путём репозитория:
+Для GitHub Pages с собственным доменом сборка выполняется с корневым базовым путём:
 
 ```bash
-npm run build -- --base=/natal-chart/
+npm run build -- --base=/
 ```
 
-В Git Bash на Windows перед этой командой добавить `MSYS_NO_PATHCONV=1`,
-чтобы оболочка не превратила `/natal-chart/` в локальный путь. Содержимое `dist/`
-публикуется в корень ветки `gh-pages`.
+Файл `public/CNAME` указывает GitHub Pages домен `xn----7sbaaba2efpd1bqi7kyb.space`.
+Содержимое `dist/` публикуется в корень ветки `gh-pages`.
+
+Старая адресация проекта на `baseuspaul.github.io` больше не используется.
 
 ## Структура
 
