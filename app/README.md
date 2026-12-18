@@ -36,6 +36,8 @@ npm run build -- --base=/
 - `src/components/BirthForm.tsx` — форма с автодополнением городов (клавиатура поддерживается).
 - `src/components/ChartWheel.tsx` — SVG-колесо карты (ASC слева, разводка глифов).
 - `src/components/Results.tsx` — большая тройка, таблицы планет и аспектов.
+- `src/lib/synthesis.ts` — связный портрет и выбор главных тем карты.
+- `src/lib/texts/houses.ts` — 84 толкования 7 личных планет в 12 домах.
 - `../scripts/` — генерация базы городов: GeoNames cities5000 + русские названия Wikidata.
 
 ## Данные и лицензии
