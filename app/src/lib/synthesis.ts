@@ -3,7 +3,7 @@
 // разделы одного портрета; каждый аспект упоминается только один раз.
 import type { NatalChart, PlanetPosition } from './astro';
 import { buildAspectReadings } from './aspectReadings';
-import { planetText, ascText, buildHouseReadings } from './interpretations';
+import { planetText, ascText, buildHouseReadings, buildOuterHouseReadings } from './interpretations';
 import { signOf } from './zodiac';
 
 export interface NarrativeSection {
@@ -137,11 +137,15 @@ export function buildNarrative(chart: NatalChart): NarrativeSection[] {
     });
   }
 
-  // 6. Рост и опора
+  // 6. Рост и опора: личные уроки и долгосрочный фон внешних планет.
+  const outerHouses = buildOuterHouseReadings(chart);
   sections.push({
     title: 'Опора и точки роста',
     paragraphs: [
       `${planetText('jupiter', signOf(jupiter.longitude))!} ${planetText('saturn', signOf(saturn.longitude))!}`,
+      ...outerHouses.map(
+        (reading) => `${reading.name} · ${reading.house}-й дом — ${reading.label}. ${reading.text}`,
+      ),
       planetText('node', signOf(node.longitude))!,
     ],
   });
