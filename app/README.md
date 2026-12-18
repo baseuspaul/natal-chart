@@ -37,7 +37,7 @@ npm run build -- --base=/
 - `src/components/ChartWheel.tsx` — SVG-колесо карты (ASC слева, разводка глифов).
 - `src/components/Results.tsx` — большая тройка, таблицы планет и аспектов.
 - `src/lib/synthesis.ts` — связный портрет и выбор главных тем карты.
-- `src/lib/texts/houses.ts` — 84 толкования 7 личных планет в 12 домах.
+- `src/lib/texts/houses.ts` — 120 толкований 7 личных и 3 внешних планет в 12 домах.
 - `src/lib/texts/aspects.ts` — 94 толкования возможных аспектов личных пар.
 - `src/lib/aspectReadings.ts` — отбор четырёх сильных и разнообразных аспектов.
 - `../scripts/` — генерация базы городов: GeoNames cities5000 + русские названия Wikidata.
