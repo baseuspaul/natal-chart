@@ -3,7 +3,7 @@
 // в поведенческий портрет — большая тройка, стеллиумы, доминанта стихии,
 // самые точные аспекты личных планет (каждый аспект используется один раз).
 import type { AspectHit, NatalChart, PlanetPosition } from './astro';
-import { planetText, ascText } from './interpretations';
+import { planetText, ascText, buildHouseReadings } from './interpretations';
 import { signOf } from './zodiac';
 
 export interface NarrativeSection {
@@ -30,13 +30,6 @@ const SIGN_THEME = [
   'дом и чувства', 'творчество и самовыражение', 'мастерство и порядок',
   'отношения и гармония', 'глубина и трансформации', 'смысл и расширение горизонтов',
   'цели и структура', 'свобода и новые идеи', 'воображение и сострадание',
-];
-
-const HOUSE_THEME = [
-  'самоподачи и личной силы', 'ресурсов и ценностей', 'общения и ближнего окружения',
-  'дома и корней', 'творчества и радости', 'работы и здоровья',
-  'партнёрства и союзов', 'глубины и общих ресурсов', 'знаний и дальних горизонтов',
-  'карьеры и статуса', 'дружбы и общих планов', 'внутреннего мира и уединения',
 ];
 
 const ASPECT_ROLES: Record<string, string> = {
@@ -177,11 +170,6 @@ export function buildNarrative(chart: NatalChart): NarrativeSection[] {
   const feelings: string[] = [planetText('venus', signOf(venus.longitude))!];
   const venusAspect = pickAspect(['venus', 'moon']);
   if (venusAspect) feelings.push(aspectSentence(venusAspect));
-  if (moon.house) {
-    feelings.push(
-      `Эмоциональный центр твоей карты — ${moon.house}-й дом, сфера ${HOUSE_THEME[moon.house - 1]}. Именно сюда имеет смысл возвращаться, когда накрывает: здесь ты восстанавливаешься сильнее всего.`,
-    );
-  }
   sections.push({ title: 'Как ты чувствуешь и любишь', paragraphs: feelings });
 
   // 3. Мышление и действие
@@ -190,14 +178,20 @@ export function buildNarrative(chart: NatalChart): NarrativeSection[] {
   ];
   const marsAspect = pickAspect(['mars', 'mercury', 'sun']);
   if (marsAspect) action.push(aspectSentence(marsAspect));
-  if (sun.house) {
-    action.push(
-      `Твоя главная арена самореализации — ${sun.house}-й дом, сфера ${HOUSE_THEME[sun.house - 1]}: здесь Солнце обещает наибольшую отдачу, когда ты вкладываешься по-настоящему.`,
-    );
-  }
   sections.push({ title: 'Как ты думаешь и действуешь', paragraphs: action });
 
-  // 4. Рост и опора
+  // 4. Дома: четыре самые заметные сферы проявления личных планет.
+  const houses = buildHouseReadings(chart);
+  if (houses.length > 0) {
+    sections.push({
+      title: 'Где это проявляется',
+      paragraphs: houses.map(
+        (reading) => `${reading.name} · ${reading.house}-й дом — ${reading.label}. ${reading.text}`,
+      ),
+    });
+  }
+
+  // 5. Рост и опора
   const growth: string[] = [
     `${planetText('jupiter', signOf(jupiter.longitude))!} ${planetText('saturn', signOf(saturn.longitude))!}`,
   ];

@@ -1,5 +1,5 @@
 import type { NatalChart } from '@/lib/astro';
-import { PLANET_ROLES, planetText } from '@/lib/interpretations';
+import { PLANET_ROLES, planetHouseText, planetText } from '@/lib/interpretations';
 import { buildNarrative } from '@/lib/synthesis';
 import { GLYPH_FONT, SIGNS, SIGNS_PREP, signOf } from '@/lib/zodiac';
 
@@ -36,6 +36,7 @@ export default function Interpretation({ chart }: { chart: NatalChart }) {
         <div className="mt-4 grid gap-3">
           {planets.map((p) => {
             const sign = signOf(p.longitude);
+            const houseText = planetHouseText(p.key, p.house);
             return (
               <details key={p.key} className="group/item rounded-lg border border-border/60 px-4 py-3">
                 <summary className="flex min-h-8 cursor-pointer list-none items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
@@ -47,6 +48,9 @@ export default function Interpretation({ chart }: { chart: NatalChart }) {
                   <span className="text-muted-foreground transition-transform group-open/item:rotate-45">+</span>
                 </summary>
                 <p className="mt-3 text-base leading-relaxed text-foreground/90">{planetText(p.key, sign)}</p>
+                {houseText && (
+                  <p className="mt-3 border-t border-border/60 pt-3 text-base leading-relaxed text-foreground/90">{houseText}</p>
+                )}
                 <p className="mt-2 text-xs text-muted-foreground">
                   {SIGNS[sign].name} · {p.house ? `${p.house}-й дом` : 'дом не определён'}
                 </p>
