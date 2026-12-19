@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+User-agent: Yandex
+Allow: /
+Clean-param: d&tk&t&c&r&lat&lng&tz /
+
+Sitemap: https://xn----7sbaaba2efpd1bqi7kyb.space/sitemap.xml

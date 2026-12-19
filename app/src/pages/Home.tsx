@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import BirthForm from '@/components/BirthForm';
+import Faq from '@/components/Faq';
 import Results from '@/components/Results';
 import { calculateNatalChart, type BirthData, type NatalChart } from '@/lib/astro';
 import { birthFromParams, birthToParams } from '@/lib/share';
@@ -82,6 +83,8 @@ export default function Home() {
             Более 4000 городов с русскими названиями и историческими часовыми поясами.
           </div>
         </section>
+
+        <Faq />
 
         <div ref={resultsRef} className="min-w-0 scroll-mt-6">
           {result && (
