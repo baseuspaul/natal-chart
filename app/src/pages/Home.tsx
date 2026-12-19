@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import BirthForm from '@/components/BirthForm';
 import Faq from '@/components/Faq';
+import GuidePromo from '@/components/GuidePromo';
 import { FeatureCards, Hero } from '@/components/LandingSections';
 import Results from '@/components/Results';
 import { calculateNatalChart, type BirthData, type NatalChart } from '@/lib/astro';
@@ -64,6 +65,7 @@ export default function Home() {
 
         <FeatureCards />
         <Faq />
+        <GuidePromo />
 
         <div ref={resultsRef} className="min-w-0 scroll-mt-6">
           {result && (

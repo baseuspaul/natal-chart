@@ -1,4 +1,5 @@
 import Faq from './Faq';
+import GuidePromo from './GuidePromo';
 import { FeatureCards, Hero } from './LandingSections';
 
 // Статическое содержимое для build-time prerender. Интерактивная форма сюда
@@ -21,6 +22,7 @@ export default function StaticHome() {
         </section>
         <FeatureCards />
         <Faq />
+        <GuidePromo />
       </main>
       <footer className="mt-16 border-t border-border/60 pt-6 text-center text-xs leading-relaxed text-muted-foreground">
         <p>Астра — натальная карта онлайн. Расчёты: Swiss Ephemeris (Astrodienst). География: GeoNames и Wikidata.</p>
