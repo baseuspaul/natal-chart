@@ -104,6 +104,19 @@ export function buildOuterHouseReadings(chart: NatalChart): HouseReading[] {
   });
 }
 
+export function buildNodeHouseReading(chart: NatalChart): HouseReading | null {
+  const planet = chart.planets.find((p) => p.key === 'node');
+  const house = planet?.house;
+  if (!planet || !house) return null;
+  return {
+    key: 'node',
+    name: planet.name,
+    house,
+    label: HOUSE_LABELS[house - 1],
+    text: PLANET_IN_HOUSE.node[house - 1],
+  };
+}
+
 export function ascText(signIndex: number): string {
   return ASC_IN_SIGN[signIndex];
 }
