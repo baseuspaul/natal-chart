@@ -19,8 +19,11 @@ npm run build    # обычная продакшн-сборка в dist/
 Для GitHub Pages с собственным доменом сборка выполняется с корневым базовым путём:
 
 ```bash
-npm run build -- --base=/
+npm run build
 ```
+
+После Vite-сборки `scripts/prerender.mjs` добавляет статический HTML главной
+(hero, преимущества и FAQ) в `dist/index.html`; React очищает заглушку при запуске.
 
 Файл `public/CNAME` указывает GitHub Pages домен `xn----7sbaaba2efpd1bqi7kyb.space`.
 Содержимое `dist/` публикуется в корень ветки `gh-pages`.
