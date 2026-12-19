@@ -1,3 +1,5 @@
+import { HOUSES_GUIDE_PATH } from '@/lib/seo';
+
 const articleSection = 'grid gap-4 text-base leading-relaxed text-foreground/90';
 const articleHeading = 'font-display text-2xl text-primary sm:text-3xl';
 
@@ -179,6 +181,15 @@ export default function GuidePage() {
                 Если вопрос касается здоровья, психического состояния, денег или серьёзных решений,
                 опирайся на профильного специалиста и проверяемую информацию. Астрологический разбор
                 может оставаться личным инструментом самонаблюдения, но не заменяет профессиональную помощь.
+              </p>
+            </section>
+
+            <section className={articleSection}>
+              <h2 className={articleHeading}>Следующий шаг: разобраться в домах</h2>
+              <p>
+                Если хочешь глубже понять, где именно проявляются темы карты, продолжи чтение
+                <a href={HOUSES_GUIDE_PATH} className="ml-1 text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">«Планеты в домах: значение 12 сфер жизни»</a>.
+                Там каждый дом разобран с примерами и без буквальных предсказаний.
               </p>
             </section>
 

@@ -1,5 +1,6 @@
 export const SITE_URL = 'https://xn----7sbaaba2efpd1bqi7kyb.space/';
 export const GUIDE_PATH = '/chto-takoe-natalnaya-karta/';
+export const HOUSES_GUIDE_PATH = '/planety-v-domah/';
 
 export const HOME_SEO = {
   title: 'Натальная карта онлайн бесплатно с расшифровкой — Астра',
@@ -19,4 +20,14 @@ export const GUIDE_SEO = {
   ogDescription:
     'Планеты, знаки, дома и аспекты простым языком. Разберись в основах и переходи к бесплатному расчёту.',
   url: new URL(GUIDE_PATH, SITE_URL).href,
+};
+
+export const HOUSES_GUIDE_SEO = {
+  title: 'Планеты в домах: значение 12 сфер жизни — Астра',
+  description:
+    'Значение 12 домов натальной карты простым языком. Как читать планеты в домах, учитывать знак и аспекты и понимать сферы жизни без буквальных предсказаний.',
+  ogTitle: 'Планеты в домах: значение 12 сфер жизни',
+  ogDescription:
+    'Практическое руководство по 12 домам натальной карты с примерами и переходом к бесплатному расчёту.',
+  url: new URL(HOUSES_GUIDE_PATH, SITE_URL).href,
 };

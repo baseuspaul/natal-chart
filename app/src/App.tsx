@@ -1,22 +1,18 @@
 import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router'
 import Home from './pages/Home'
-import { GUIDE_PATH } from './lib/seo'
+import { GUIDE_PATH, HOUSES_GUIDE_PATH } from './lib/seo'
 
 const GuidePage = lazy(() => import('./pages/GuidePage'))
+const HousesGuidePage = lazy(() => import('./pages/HousesGuidePage'))
+const loading = <main className="mx-auto min-h-dvh max-w-3xl px-4 py-16 text-muted-foreground">Загружаем руководство…</main>
 
 export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
-      <Route
-        path={GUIDE_PATH}
-        element={
-          <Suspense fallback={<main className="mx-auto min-h-dvh max-w-3xl px-4 py-16 text-muted-foreground">Загружаем руководство…</main>}>
-            <GuidePage />
-          </Suspense>
-        }
-      />
+      <Route path={GUIDE_PATH} element={<Suspense fallback={loading}><GuidePage /></Suspense>} />
+      <Route path={HOUSES_GUIDE_PATH} element={<Suspense fallback={loading}><HousesGuidePage /></Suspense>} />
     </Routes>
   )
 }
