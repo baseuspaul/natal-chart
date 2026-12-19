@@ -36,6 +36,9 @@ npm run build -- --base=/
 - `src/components/BirthForm.tsx` — форма с автодополнением городов (клавиатура поддерживается).
 - `src/components/ChartWheel.tsx` — SVG-колесо карты (ASC слева, разводка глифов).
 - `src/components/Results.tsx` — большая тройка, таблицы планет и аспектов.
+- `src/components/Faq.tsx` — 7 содержательных ответов для посетителей и поиска.
+- `public/robots.txt`, `public/sitemap.xml` — индексация и защита от дублей ссылок.
+- `public/og-image.png` — социальная карточка; генератор `scripts/generate_og_image.py`.
 - `src/lib/synthesis.ts` — связный портрет и выбор главных тем карты.
 - `src/lib/texts/houses.ts` — 132 толкования 10 планет и Северного узла в 12 домах.
 - `src/lib/texts/aspects.ts` — 94 толкования возможных аспектов личных пар.
