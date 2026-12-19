@@ -23,7 +23,8 @@ npm run build
 ```
 
 После Vite-сборки `scripts/prerender.mjs` добавляет статический HTML главной
-(hero, преимущества и FAQ) в `dist/index.html`; React очищает заглушку при запуске.
+и руководства `/chto-takoe-natalnaya-karta/`; React очищает заглушку при запуске.
+Текст статьи загружается отдельным lazy-чанком и не утяжеляет главную.
 
 Файл `public/CNAME` указывает GitHub Pages домен `xn----7sbaaba2efpd1bqi7kyb.space`.
 Содержимое `dist/` публикуется в корень ветки `gh-pages`.
