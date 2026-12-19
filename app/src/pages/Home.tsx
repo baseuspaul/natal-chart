@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import BirthForm from '@/components/BirthForm';
 import Faq from '@/components/Faq';
+import { FeatureCards, Hero } from '@/components/LandingSections';
 import Results from '@/components/Results';
 import { calculateNatalChart, type BirthData, type NatalChart } from '@/lib/astro';
 import { birthFromParams, birthToParams } from '@/lib/share';
@@ -51,15 +52,7 @@ export default function Home() {
       </header>
 
       <main className="flex-1">
-        <section className="py-10 text-center sm:py-16">
-          <h1 className="mx-auto max-w-2xl font-display text-4xl leading-tight text-foreground sm:text-5xl">
-            Натальная карта по дате рождения
-          </h1>
-          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Точный расчёт положения планет, домов и аспектов — по астрономическим
-            эфемеридам Swiss Ephemeris. Все данные остаются на твоём устройстве.
-          </p>
-        </section>
+        <Hero />
 
         <section className="mx-auto max-w-xl rounded-2xl border border-border bg-card/80 p-5 backdrop-blur sm:p-8">
           <BirthForm loading={loading} onSubmit={handleSubmit} />
@@ -69,21 +62,7 @@ export default function Home() {
           </p>
         </section>
 
-        <section className="mx-auto mt-12 grid max-w-2xl gap-4 text-sm text-muted-foreground sm:grid-cols-3">
-          <div className="rounded-xl border border-border/60 p-4">
-            <p className="mb-1 font-medium text-foreground">Точная астрономия</p>
-            Те же эфемериды, что использует astro.com — эталон астрологических расчётов.
-          </div>
-          <div className="rounded-xl border border-border/60 p-4">
-            <p className="mb-1 font-medium text-foreground">Приватность</p>
-            Расчёт выполняется в браузере. Дата и место рождения никуда не отправляются.
-          </div>
-          <div className="rounded-xl border border-border/60 p-4">
-            <p className="mb-1 font-medium text-foreground">Города РФ и СНГ</p>
-            Более 4000 городов с русскими названиями и историческими часовыми поясами.
-          </div>
-        </section>
-
+        <FeatureCards />
         <Faq />
 
         <div ref={resultsRef} className="min-w-0 scroll-mt-6">
