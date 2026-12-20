@@ -1,4 +1,4 @@
-import { GUIDE_PATH } from '@/lib/seo';
+import { ASPECTS_GUIDE_PATH, GUIDE_PATH } from '@/lib/seo';
 
 const articleSection = 'grid gap-4 text-base leading-relaxed text-foreground/90';
 const articleHeading = 'font-display text-2xl text-primary sm:text-3xl';
@@ -179,6 +179,8 @@ export default function HousesGuidePage() {
                 Если основные элементы карты ещё путаются, начни с общего руководства
                 <a href={GUIDE_PATH} className="ml-1 text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">«Что такое натальная карта и как её читать»</a>.
                 Затем возвращайся к этому справочнику домов уже со своим результатом.
+                А чтобы понять линии, которые соединяют планеты на круговой карте, читай
+                <a href={ASPECTS_GUIDE_PATH} className="ml-1 text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">«Аспекты в натальной карте»</a>.
               </p>
             </section>
 

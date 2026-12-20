@@ -50,8 +50,9 @@ try {
   const { default: StaticHome } = await vite.ssrLoadModule('/src/components/StaticHome.tsx');
   const { default: GuidePage } = await vite.ssrLoadModule('/src/pages/GuidePage.tsx');
   const { default: HousesGuidePage } = await vite.ssrLoadModule('/src/pages/HousesGuidePage.tsx');
+  const { default: AspectsGuidePage } = await vite.ssrLoadModule('/src/pages/AspectsGuidePage.tsx');
   const {
-    HOME_SEO, GUIDE_SEO, GUIDE_PATH, HOUSES_GUIDE_SEO, HOUSES_GUIDE_PATH,
+    HOME_SEO, GUIDE_SEO, GUIDE_PATH, HOUSES_GUIDE_SEO, HOUSES_GUIDE_PATH, ASPECTS_GUIDE_SEO, ASPECTS_GUIDE_PATH,
   } = await vite.ssrLoadModule('/src/lib/seo.ts');
 
   const homeMarkup = renderToStaticMarkup(React.createElement(StaticHome));
@@ -60,6 +61,7 @@ try {
   const pages = [
     { Component: GuidePage, path: GUIDE_PATH, seo: GUIDE_SEO, headline: 'Что такое натальная карта и как её читать' },
     { Component: HousesGuidePage, path: HOUSES_GUIDE_PATH, seo: HOUSES_GUIDE_SEO, headline: 'Планеты в домах: значение 12 сфер жизни' },
+    { Component: AspectsGuidePage, path: ASPECTS_GUIDE_PATH, seo: ASPECTS_GUIDE_SEO, headline: 'Аспекты в натальной карте: как читать связи между планетами' },
   ];
   const sizes = [];
   for (const page of pages) {

@@ -1,4 +1,4 @@
-import { HOUSES_GUIDE_PATH } from '@/lib/seo';
+import { ASPECTS_GUIDE_PATH, HOUSES_GUIDE_PATH } from '@/lib/seo';
 
 const articleSection = 'grid gap-4 text-base leading-relaxed text-foreground/90';
 const articleHeading = 'font-display text-2xl text-primary sm:text-3xl';
@@ -109,6 +109,8 @@ export default function GuidePage() {
                 При чтении важен и орбис — степень отклонения от точного угла. Чем он меньше,
                 тем заметнее астрологи обычно считают взаимодействие. Поэтому «Астра» выделяет
                 несколько точных личных аспектов, а не пытается одинаково подробно обсуждать все связи.
+                Подробнее о каждом главном аспекте — в отдельном руководстве
+                <a href={ASPECTS_GUIDE_PATH} className="ml-1 text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">«Аспекты в натальной карте»</a>.
               </p>
             </section>
 

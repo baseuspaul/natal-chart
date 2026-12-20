@@ -1,6 +1,7 @@
 export const SITE_URL = 'https://xn----7sbaaba2efpd1bqi7kyb.space/';
 export const GUIDE_PATH = '/chto-takoe-natalnaya-karta/';
 export const HOUSES_GUIDE_PATH = '/planety-v-domah/';
+export const ASPECTS_GUIDE_PATH = '/aspekty-v-natalnoy-karte/';
 
 export const HOME_SEO = {
   title: 'Натальная карта онлайн бесплатно с расшифровкой — Астра',
@@ -30,4 +31,14 @@ export const HOUSES_GUIDE_SEO = {
   ogDescription:
     'Практическое руководство по 12 домам натальной карты с примерами и переходом к бесплатному расчёту.',
   url: new URL(HOUSES_GUIDE_PATH, SITE_URL).href,
+};
+
+export const ASPECTS_GUIDE_SEO = {
+  title: 'Аспекты в натальной карте: связи между планетами — Астра',
+  description:
+    'Главные аспекты натальной карты простым языком: соединение, оппозиция, квадрат, трин, секстиль. Что такое орбис, как читать напряжённые и гармоничные аспекты без буквальных предсказаний.',
+  ogTitle: 'Аспекты в натальной карте: как читать связи между планетами',
+  ogDescription:
+    'Пять главных аспектов, орбис, личные и внешние планеты — практическое руководство с переходом к бесплатному расчёту.',
+  url: new URL(ASPECTS_GUIDE_PATH, SITE_URL).href,
 };
