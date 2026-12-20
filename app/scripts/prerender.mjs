@@ -51,8 +51,9 @@ try {
   const { default: GuidePage } = await vite.ssrLoadModule('/src/pages/GuidePage.tsx');
   const { default: HousesGuidePage } = await vite.ssrLoadModule('/src/pages/HousesGuidePage.tsx');
   const { default: AspectsGuidePage } = await vite.ssrLoadModule('/src/pages/AspectsGuidePage.tsx');
+  const { default: SynastryGuidePage } = await vite.ssrLoadModule('/src/pages/SynastryGuidePage.tsx');
   const {
-    HOME_SEO, GUIDE_SEO, GUIDE_PATH, HOUSES_GUIDE_SEO, HOUSES_GUIDE_PATH, ASPECTS_GUIDE_SEO, ASPECTS_GUIDE_PATH,
+    HOME_SEO, GUIDE_SEO, GUIDE_PATH, HOUSES_GUIDE_SEO, HOUSES_GUIDE_PATH, ASPECTS_GUIDE_SEO, ASPECTS_GUIDE_PATH, SYNASTRY_GUIDE_SEO, SYNASTRY_GUIDE_PATH,
   } = await vite.ssrLoadModule('/src/lib/seo.ts');
 
   const homeMarkup = renderToStaticMarkup(React.createElement(StaticHome));
@@ -62,6 +63,7 @@ try {
     { Component: GuidePage, path: GUIDE_PATH, seo: GUIDE_SEO, headline: 'Что такое натальная карта и как её читать' },
     { Component: HousesGuidePage, path: HOUSES_GUIDE_PATH, seo: HOUSES_GUIDE_SEO, headline: 'Планеты в домах: значение 12 сфер жизни' },
     { Component: AspectsGuidePage, path: ASPECTS_GUIDE_PATH, seo: ASPECTS_GUIDE_SEO, headline: 'Аспекты в натальной карте: как читать связи между планетами' },
+    { Component: SynastryGuidePage, path: SYNASTRY_GUIDE_PATH, seo: SYNASTRY_GUIDE_SEO, headline: 'Совместимость по натальной карте: как смотрят синастрию' },
   ];
   const sizes = [];
   for (const page of pages) {

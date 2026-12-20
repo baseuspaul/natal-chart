@@ -2,6 +2,7 @@ export const SITE_URL = 'https://xn----7sbaaba2efpd1bqi7kyb.space/';
 export const GUIDE_PATH = '/chto-takoe-natalnaya-karta/';
 export const HOUSES_GUIDE_PATH = '/planety-v-domah/';
 export const ASPECTS_GUIDE_PATH = '/aspekty-v-natalnoy-karte/';
+export const SYNASTRY_GUIDE_PATH = '/sovmestimost-po-natalnoy-karte/';
 
 export const HOME_SEO = {
   title: 'Натальная карта онлайн бесплатно с расшифровкой — Астра',
@@ -41,4 +42,14 @@ export const ASPECTS_GUIDE_SEO = {
   ogDescription:
     'Пять главных аспектов, орбис, личные и внешние планеты — практическое руководство с переходом к бесплатному расчёту.',
   url: new URL(ASPECTS_GUIDE_PATH, SITE_URL).href,
+};
+
+export const SYNASTRY_GUIDE_SEO = {
+  title: 'Совместимость по натальной карте: как смотрят синастрию — Астра',
+  description:
+    'Синастрия простым языком: ключевые контакты Венеры и Марса, Солнца и Луны, влияние Сатурна и внешних планет. Что может и чего не может анализ совместимости по натальной карте.',
+  ogTitle: 'Совместимость по натальной карте: как смотрят синастрию',
+  ogDescription:
+    'Пять ключевых контактов пары, напряжение и гармония в синастрии и три частые ошибки — практическое руководство с переходом к бесплатному расчёту.',
+  url: new URL(SYNASTRY_GUIDE_PATH, SITE_URL).href,
 };

@@ -1,4 +1,4 @@
-import { ASPECTS_GUIDE_PATH, HOUSES_GUIDE_PATH } from '@/lib/seo';
+import { ASPECTS_GUIDE_PATH, HOUSES_GUIDE_PATH, SYNASTRY_GUIDE_PATH } from '@/lib/seo';
 
 const articleSection = 'grid gap-4 text-base leading-relaxed text-foreground/90';
 const articleHeading = 'font-display text-2xl text-primary sm:text-3xl';
@@ -192,6 +192,12 @@ export default function GuidePage() {
                 Если хочешь глубже понять, где именно проявляются темы карты, продолжи чтение
                 <a href={HOUSES_GUIDE_PATH} className="ml-1 text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">«Планеты в домах: значение 12 сфер жизни»</a>.
                 Там каждый дом разобран с примерами и без буквальных предсказаний.
+              </p>
+              <p>
+                А для вопроса про отношения есть отдельное руководство
+                <a href={SYNASTRY_GUIDE_PATH} className="ml-1 text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">«Совместимость по натальной карте»</a>:
+                как читают синастрию, какие контакты пары смотрят в первую очередь и почему красивая
+                карта двоих не отменяет разговора друг с другом.
               </p>
             </section>
 

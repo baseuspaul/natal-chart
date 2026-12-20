@@ -1,4 +1,4 @@
-import { ASPECTS_GUIDE_PATH, GUIDE_PATH, HOUSES_GUIDE_PATH } from '@/lib/seo';
+import { ASPECTS_GUIDE_PATH, GUIDE_PATH, HOUSES_GUIDE_PATH, SYNASTRY_GUIDE_PATH } from '@/lib/seo';
 
 export default function GuidePromo() {
   return (
@@ -26,6 +26,12 @@ export default function GuidePromo() {
           className="inline-flex min-h-11 items-center font-medium text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           Аспекты планет →
+        </a>
+        <a
+          href={SYNASTRY_GUIDE_PATH}
+          className="inline-flex min-h-11 items-center font-medium text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          Совместимость по картам →
         </a>
       </div>
     </section>
