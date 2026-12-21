@@ -13,7 +13,7 @@ function replaceRequired(html, from, to) {
   return html.replace(from, to);
 }
 
-function articleTemplate(template, homeSeo, seo, headline) {
+function articleTemplate(template, homeSeo, seo, headline, extraNodes = []) {
   let html = template;
   html = replaceRequired(html, `<title>${homeSeo.title}</title>`, `<title>${seo.title}</title>`);
   html = replaceRequired(html, `content="${homeSeo.description}"`, `content="${seo.description}"`);
@@ -23,20 +23,38 @@ function articleTemplate(template, homeSeo, seo, headline) {
   html = html.replaceAll(`content="${homeSeo.ogDescription}"`, `content="${seo.ogDescription}"`);
   const articleJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline,
-    description: seo.description,
-    inLanguage: 'ru',
-    mainEntityOfPage: seo.url,
-    datePublished: '2026-12-19',
-    dateModified: '2026-12-19',
-    author: { '@type': 'Organization', name: 'Астра' },
-    publisher: { '@type': 'Organization', name: 'Астра' },
+    '@graph': [
+      {
+        '@type': 'Article',
+        headline,
+        description: seo.description,
+        inLanguage: 'ru',
+        mainEntityOfPage: seo.url,
+        datePublished: '2026-12-21',
+        dateModified: '2026-12-21',
+        author: { '@type': 'Organization', name: 'Астра' },
+        publisher: { '@type': 'Organization', name: 'Астра' },
+      },
+      ...extraNodes,
+    ],
   };
   return html.replace(
     /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
     `<script type="application/ld+json">${JSON.stringify(articleJsonLd)}</script>`,
   );
+}
+
+function faqJsonLd(faq, pageUrl) {
+  return {
+    '@type': 'FAQPage',
+    mainEntity: faq.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+    url: pageUrl,
+    inLanguage: 'ru',
+  };
 }
 
 const vite = await createServer({
@@ -52,8 +70,10 @@ try {
   const { default: HousesGuidePage } = await vite.ssrLoadModule('/src/pages/HousesGuidePage.tsx');
   const { default: AspectsGuidePage } = await vite.ssrLoadModule('/src/pages/AspectsGuidePage.tsx');
   const { default: SynastryGuidePage } = await vite.ssrLoadModule('/src/pages/SynastryGuidePage.tsx');
+  const { default: PlanetSignPage } = await vite.ssrLoadModule('/src/pages/PlanetSignPage.tsx');
+  const { PLANET_SIGN_PAGES, planetSignFaq } = await vite.ssrLoadModule('/src/lib/planetSignPages.ts');
   const {
-    HOME_SEO, GUIDE_SEO, GUIDE_PATH, HOUSES_GUIDE_SEO, HOUSES_GUIDE_PATH, ASPECTS_GUIDE_SEO, ASPECTS_GUIDE_PATH, SYNASTRY_GUIDE_SEO, SYNASTRY_GUIDE_PATH,
+    HOME_SEO, GUIDE_SEO, GUIDE_PATH, HOUSES_GUIDE_SEO, HOUSES_GUIDE_PATH, ASPECTS_GUIDE_SEO, ASPECTS_GUIDE_PATH, SYNASTRY_GUIDE_SEO, SYNASTRY_GUIDE_PATH, SITE_URL,
   } = await vite.ssrLoadModule('/src/lib/seo.ts');
 
   const homeMarkup = renderToStaticMarkup(React.createElement(StaticHome));
@@ -64,17 +84,42 @@ try {
     { Component: HousesGuidePage, path: HOUSES_GUIDE_PATH, seo: HOUSES_GUIDE_SEO, headline: 'Планеты в домах: значение 12 сфер жизни' },
     { Component: AspectsGuidePage, path: ASPECTS_GUIDE_PATH, seo: ASPECTS_GUIDE_SEO, headline: 'Аспекты в натальной карте: как читать связи между планетами' },
     { Component: SynastryGuidePage, path: SYNASTRY_GUIDE_PATH, seo: SYNASTRY_GUIDE_SEO, headline: 'Совместимость по натальной карте: как смотрят синастрию' },
+    ...PLANET_SIGN_PAGES.map((page) => ({
+      Component: PlanetSignPage,
+      path: page.path,
+      seo: {
+        title: page.title,
+        description: page.description,
+        ogTitle: page.ogTitle,
+        ogDescription: page.ogDescription,
+        url: page.url,
+      },
+      headline: `${page.planet.name} в знаке: значение в натальной карте`,
+      props: { page },
+      faq: planetSignFaq(page),
+    })),
   ];
   const sizes = [];
   for (const page of pages) {
-    const markup = renderToStaticMarkup(React.createElement(page.Component));
+    const markup = renderToStaticMarkup(React.createElement(page.Component, page.props ?? {}));
     const dir = new URL(`../dist${page.path}`, import.meta.url);
     mkdirSync(dir, { recursive: true });
-    const seoTemplate = articleTemplate(template, HOME_SEO, page.seo, page.headline);
+    const extra = page.faq ? [faqJsonLd(page.faq, page.seo.url)] : [];
+    const seoTemplate = articleTemplate(template, HOME_SEO, page.seo, page.headline, extra);
     writeFileSync(new URL('index.html', dir), seoTemplate.replace(placeholder, `<div id="root">${markup}</div>`));
     sizes.push(`${page.path} ${markup.length}`);
   }
-  console.log(`Prerender: главная ${homeMarkup.length}; ${sizes.join('; ')}`);
+
+  // Sitemap собираем здесь, а не статичным файлом в public/ — иначе новые
+  // программные страницы пришлось бы вносить вручную.
+  const lastmod = '2026-12-21';
+  const urls = [{ loc: SITE_URL, lastmod }, ...pages.map((page) => ({ loc: page.seo.url, lastmod }))];
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
+    .map((u) => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n  </url>`)
+    .join('\n')}\n</urlset>\n`;
+  writeFileSync(new URL('../dist/sitemap.xml', import.meta.url), sitemap);
+
+  console.log(`Prerender: главная ${homeMarkup.length}; страниц: ${pages.length}; sitemap: ${urls.length} URL`);
 } finally {
   await vite.close();
 }

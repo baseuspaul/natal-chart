@@ -1,5 +1,6 @@
 import type { NatalChart } from '@/lib/astro';
 import { PLANET_ROLES, planetHouseText, planetText } from '@/lib/interpretations';
+import { planetSignPath } from '@/lib/planetSignPages';
 import { buildNarrative } from '@/lib/synthesis';
 import { GLYPH_FONT, SIGNS, SIGNS_PREP, signOf } from '@/lib/zodiac';
 
@@ -48,6 +49,16 @@ export default function Interpretation({ chart }: { chart: NatalChart }) {
                   <span className="text-muted-foreground transition-transform group-open/item:rotate-45">+</span>
                 </summary>
                 <p className="mt-3 text-base leading-relaxed text-foreground/90">{planetText(p.key, sign)}</p>
+                {planetSignPath(p.key, sign) && (
+                  <p className="mt-3">
+                    <a
+                      href={planetSignPath(p.key, sign) ?? undefined}
+                      className="text-sm text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      Подробнее: {p.name} в {SIGNS_PREP[sign]} →
+                    </a>
+                  </p>
+                )}
                 {houseText && (
                   <p className="mt-3 border-t border-border/60 pt-3 text-base leading-relaxed text-foreground/90">{houseText}</p>
                 )}
