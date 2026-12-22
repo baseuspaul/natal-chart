@@ -3,6 +3,17 @@ export const GUIDE_PATH = '/chto-takoe-natalnaya-karta/';
 export const HOUSES_GUIDE_PATH = '/planety-v-domah/';
 export const ASPECTS_GUIDE_PATH = '/aspekty-v-natalnoy-karte/';
 export const SYNASTRY_GUIDE_PATH = '/sovmestimost-po-natalnoy-karte/';
+export const ABOUT_PATH = '/o-proekte/';
+
+export const ABOUT_SEO = {
+  title: 'О проекте Астра: как мы считаем натальные карты — Астра',
+  description:
+    'Астра — независимый бесплатный сервис расчёта натальной карты. Как устроены расчёты, почему данные не покидают браузер и как мы относимся к толкованиям.',
+  ogTitle: 'О проекте Астра',
+  ogDescription:
+    'Как устроен расчёт натальной карты, почему данные не покидают браузер и как мы относимся к толкованиям.',
+  url: new URL(ABOUT_PATH, SITE_URL).href,
+};
 
 export const HOME_SEO = {
   title: 'Натальная карта онлайн бесплатно с расшифровкой — Астра',

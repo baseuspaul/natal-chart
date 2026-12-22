@@ -6,6 +6,7 @@ import GuidePromo from '@/components/GuidePromo';
 import { FeatureCards, Hero } from '@/components/LandingSections';
 import Results from '@/components/Results';
 import { calculateNatalChart, type BirthData, type NatalChart } from '@/lib/astro';
+import { reachGoal } from '@/lib/metrika';
 import { birthFromParams, birthToParams } from '@/lib/share';
 
 export default function Home() {
@@ -35,10 +36,12 @@ export default function Home() {
     try {
       const chart = await calculateNatalChart(birth);
       setResult({ chart, birth });
+      reachGoal('calc_done');
       // Сохраняем данные в URL: карта переживает перезагрузку, ссылку можно переслать.
       setSearchParams(birthToParams(birth), { replace: true });
     } catch (e) {
       console.error(e);
+      reachGoal('calc_error');
       setError('Не получилось рассчитать карту. Проверь данные и попробуй ещё раз.');
     } finally {
       setLoading(false);
@@ -79,6 +82,7 @@ export default function Home() {
       <footer className="mt-16 border-t border-border/60 pt-6 text-center text-xs leading-relaxed text-muted-foreground">
         <p>Астра — натальная карта онлайн. Расчёты: Swiss Ephemeris (Astrodienst). География: GeoNames и Wikidata.</p>
         <p className="mt-2">Сервис носит справочный характер и не заменяет консультацию профессионального астролога.</p>
+        <p className="mt-2"><a href="/o-proekte/" className="underline decoration-border underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">О проекте</a></p>
       </footer>
     </div>
   );

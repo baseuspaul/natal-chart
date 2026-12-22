@@ -27,6 +27,7 @@ export default function StaticHome() {
       <footer className="mt-16 border-t border-border/60 pt-6 text-center text-xs leading-relaxed text-muted-foreground">
         <p>Астра — натальная карта онлайн. Расчёты: Swiss Ephemeris (Astrodienst). География: GeoNames и Wikidata.</p>
         <p className="mt-2">Сервис носит справочный характер и не заменяет консультацию профессионального астролога.</p>
+        <p className="mt-2"><a href="/o-proekte/" className="underline decoration-border underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">О проекте</a></p>
       </footer>
     </div>
   );

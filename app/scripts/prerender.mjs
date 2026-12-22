@@ -71,15 +71,17 @@ try {
   const { default: AspectsGuidePage } = await vite.ssrLoadModule('/src/pages/AspectsGuidePage.tsx');
   const { default: SynastryGuidePage } = await vite.ssrLoadModule('/src/pages/SynastryGuidePage.tsx');
   const { default: PlanetSignPage } = await vite.ssrLoadModule('/src/pages/PlanetSignPage.tsx');
+  const { default: AboutPage } = await vite.ssrLoadModule('/src/pages/AboutPage.tsx');
   const { PLANET_SIGN_PAGES, planetSignFaq } = await vite.ssrLoadModule('/src/lib/planetSignPages.ts');
   const {
-    HOME_SEO, GUIDE_SEO, GUIDE_PATH, HOUSES_GUIDE_SEO, HOUSES_GUIDE_PATH, ASPECTS_GUIDE_SEO, ASPECTS_GUIDE_PATH, SYNASTRY_GUIDE_SEO, SYNASTRY_GUIDE_PATH, SITE_URL,
+    HOME_SEO, GUIDE_SEO, GUIDE_PATH, HOUSES_GUIDE_SEO, HOUSES_GUIDE_PATH, ASPECTS_GUIDE_SEO, ASPECTS_GUIDE_PATH, SYNASTRY_GUIDE_SEO, SYNASTRY_GUIDE_PATH, ABOUT_SEO, ABOUT_PATH, SITE_URL,
   } = await vite.ssrLoadModule('/src/lib/seo.ts');
 
   const homeMarkup = renderToStaticMarkup(React.createElement(StaticHome));
   writeFileSync(distPath, template.replace(placeholder, `<div id="root">${homeMarkup}</div>`));
 
   const pages = [
+    { Component: AboutPage, path: ABOUT_PATH, seo: ABOUT_SEO, headline: 'О проекте Астра: как мы считаем натальные карты' },
     { Component: GuidePage, path: GUIDE_PATH, seo: GUIDE_SEO, headline: 'Что такое натальная карта и как её читать' },
     { Component: HousesGuidePage, path: HOUSES_GUIDE_PATH, seo: HOUSES_GUIDE_SEO, headline: 'Планеты в домах: значение 12 сфер жизни' },
     { Component: AspectsGuidePage, path: ASPECTS_GUIDE_PATH, seo: ASPECTS_GUIDE_SEO, headline: 'Аспекты в натальной карте: как читать связи между планетами' },

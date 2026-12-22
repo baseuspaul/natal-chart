@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { reachGoal } from '@/lib/metrika';
 
 export default function ShareButton() {
   const [copied, setCopied] = useState(false);
@@ -14,9 +15,11 @@ export default function ShareButton() {
       // На мобильных — системный шаринг, если доступен.
       if (navigator.share) {
         await navigator.share({ title: 'Моя натальная карта — Астра', url });
+        reachGoal('share_click');
         return;
       }
       await navigator.clipboard.writeText(url);
+      reachGoal('share_click');
     } catch {
       // Fallback для старых браузеров и отмены системного шаринга.
       try {
