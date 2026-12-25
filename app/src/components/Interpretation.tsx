@@ -67,7 +67,8 @@ function PlanetDetailCard({
   return (
     <article
       data-card={item.key}
-      className="min-w-0 rounded-2xl border border-border bg-card p-4 sm:p-6"
+      id={showNav ? 'active-planet-card' : undefined}
+      className="min-w-0 scroll-mt-5 rounded-2xl border border-border bg-card p-4 sm:p-6"
     >
       <div className="flex items-center gap-3.5 border-b border-border/60 pb-4 sm:gap-4 sm:pb-5">
         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-primary/40 bg-primary/10 text-2xl text-primary sm:h-14 sm:w-14 sm:text-3xl" style={{ fontFamily: GLYPH_FONT }}>
@@ -285,8 +286,14 @@ export default function Interpretation({
                 key={activeItem.key}
                 item={activeItem}
                 showNav
-                onPrev={() => onSelectKey(items[prevIndex].key)}
-                onNext={() => onSelectKey(items[nextIndex].key)}
+                onPrev={() => {
+                  onSelectKey(items[prevIndex].key);
+                  setTimeout(() => document.getElementById('active-planet-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+                }}
+                onNext={() => {
+                  onSelectKey(items[nextIndex].key);
+                  setTimeout(() => document.getElementById('active-planet-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+                }}
                 prevItem={items[prevIndex]}
                 nextItem={items[nextIndex]}
                 position={activeIndex + 1}
