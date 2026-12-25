@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { BirthData, NatalChart } from '@/lib/astro';
 import ChartWheel from './ChartWheel';
+import ChartReference from './ChartReference';
 import Interpretation from './Interpretation';
 import ShareButton from './ShareButton';
 import { cityLabel } from '@/lib/cities';
@@ -86,72 +87,7 @@ export default function Results({ chart, birth }: Props) {
         onToggleShowAll={() => setShowAll((v) => !v)}
       />
 
-      <div className="grid gap-8 border-t border-border pt-10 lg:grid-cols-2">
-        <section className="min-w-0">
-          <h3 className="mb-4 font-display text-2xl text-foreground">Планеты в знаках и домах</h3>
-          <div className="overflow-x-auto rounded-xl border border-border">
-            <table className="w-full text-left text-sm">
-              <thead>
-                <tr className="border-b border-border bg-card text-xs uppercase tracking-wider text-muted-foreground">
-                  <th className="px-4 py-3 font-medium">Планета</th>
-                  <th className="px-4 py-3 font-medium">Знак</th>
-                  <th className="px-4 py-3 font-medium">Дом</th>
-                </tr>
-              </thead>
-              <tbody>
-                {chart.planets.map((p) => (
-                  <tr key={p.key} className="border-b border-border/50 last:border-0">
-                    <td className="px-4 py-2.5 whitespace-nowrap">
-                      <span className="mr-2 text-lg text-primary" style={{ fontFamily: GLYPH_FONT }}>{p.glyph}</span>
-                      {p.name}
-                      {p.retrograde && p.key !== 'node' && <span className="ml-1.5 text-xs text-[#e08a8a]" title="Ретроградная">R</span>}
-                    </td>
-                    <td className="px-4 py-2.5 whitespace-nowrap">
-                      <span className="mr-2 text-primary" style={{ fontFamily: GLYPH_FONT }}>{SIGNS[signOf(p.longitude)].glyph}</span>
-                      {SIGNS[signOf(p.longitude)].name} {formatDegree(p.longitude)}
-                    </td>
-                    <td className="px-4 py-2.5 text-muted-foreground">{p.house ?? '—'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-2 text-xs text-muted-foreground">R — ретроградная планета. Северный узел почти всегда ретроградный.</p>
-        </section>
-
-        <section className="min-w-0">
-          <h3 className="mb-4 font-display text-2xl text-foreground">Аспекты</h3>
-          {chart.aspects.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Мажорных аспектов в заданных орбисах не найдено.</p>
-          ) : (
-            <div className="overflow-x-auto rounded-xl border border-border">
-              <table className="w-full text-left text-sm">
-                <thead>
-                  <tr className="border-b border-border bg-card text-xs uppercase tracking-wider text-muted-foreground">
-                    <th className="px-4 py-3 font-medium">Планеты</th>
-                    <th className="px-4 py-3 font-medium">Аспект</th>
-                    <th className="px-4 py-3 font-medium">Орбис</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {chart.aspects.map((a, i) => (
-                    <tr key={i} className="border-b border-border/50 last:border-0">
-                      <td className="px-4 py-2.5 whitespace-nowrap">
-                        <span className="text-primary" style={{ fontFamily: GLYPH_FONT }}>{a.glyphA}</span>
-                        <span className="mx-1.5 text-muted-foreground">—</span>
-                        <span className="text-primary" style={{ fontFamily: GLYPH_FONT }}>{a.glyphB}</span>
-                        <span className="ml-2 hidden sm:inline text-muted-foreground">{a.a} — {a.b}</span>
-                      </td>
-                      <td className="px-4 py-2.5 whitespace-nowrap" style={{ color: a.color }}>{a.name}</td>
-                      <td className="px-4 py-2.5 text-muted-foreground">{a.orb.toFixed(1)}°</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </section>
-      </div>
+      <ChartReference chart={chart} onSelectPlanet={handleSelectFromWheel} />
     </div>
   );
 }
