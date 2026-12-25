@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { BirthData, NatalChart } from '@/lib/astro';
 import ChartWheel from './ChartWheel';
 import Interpretation from './Interpretation';
@@ -31,6 +32,16 @@ export default function Results({ chart, birth }: Props) {
   const sun = chart.planets.find((p) => p.key === 'sun')!;
   const moon = chart.planets.find((p) => p.key === 'moon')!;
   const dateStr = `${String(birth.day).padStart(2, '0')}.${String(birth.month).padStart(2, '0')}.${birth.year}`;
+  const [selectedKey, setSelectedKey] = useState<string>('sun');
+  const [showAll, setShowAll] = useState<boolean>(false);
+
+  function handleSelectFromWheel(key: string) {
+    setSelectedKey(key);
+    setShowAll(false);
+    requestAnimationFrame(() => {
+      document.getElementById('planet-deep-dive')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
 
   return (
     <div className="grid min-w-0 gap-10">
@@ -65,9 +76,15 @@ export default function Results({ chart, birth }: Props) {
         <BigThreeCard title="Асцендент" glyph="ASC" longitude={chart.asc} />
       </div>
 
-      <ChartWheel chart={chart} />
+      <ChartWheel chart={chart} selectedKey={selectedKey} onSelectPlanet={handleSelectFromWheel} />
 
-      <Interpretation chart={chart} />
+      <Interpretation
+        chart={chart}
+        selectedKey={selectedKey}
+        onSelectKey={setSelectedKey}
+        showAll={showAll}
+        onToggleShowAll={() => setShowAll((v) => !v)}
+      />
 
       <div className="grid gap-8 border-t border-border pt-10 lg:grid-cols-2">
         <section className="min-w-0">

@@ -8,7 +8,13 @@ const GOLD = '#d9b36c';
 const GOLD_DIM = 'rgba(217,179,108,0.35)';
 const INK_FAINT = '#8a86a8';
 
-export default function ChartWheel({ chart }: { chart: NatalChart }) {
+interface ChartWheelProps {
+  chart: NatalChart;
+  selectedKey?: string;
+  onSelectPlanet?: (key: string) => void;
+}
+
+export default function ChartWheel({ chart, selectedKey, onSelectPlanet }: ChartWheelProps) {
   // Асцендент — на левом горизонте (9 часов). Без домов — 0° Овна слева.
   const rotation = chart.asc ?? 0;
   const angleOf = (lon: number) => ((lon - rotation + 180) * Math.PI) / 180;
@@ -45,6 +51,7 @@ export default function ChartWheel({ chart }: { chart: NatalChart }) {
   }
 
   return (
+    <div className="min-w-0">
     <svg viewBox="0 0 720 720" className="mx-auto w-full max-w-[620px]" role="img" aria-label="Колесо натальной карты">
       {/* Внешние кольца */}
       <circle cx={CX} cy={CY} r={350} fill="none" stroke={GOLD} strokeWidth={1.4} />
@@ -123,16 +130,37 @@ export default function ChartWheel({ chart }: { chart: NatalChart }) {
         const label = point(display[i], 232);
         const leaderStart = point(display[i], 252);
         const leaderEnd = point(p.longitude, 288);
+        const isSelected = selectedKey === p.key;
         return (
-          <g key={p.key}>
-            <line x1={leaderStart.x} y1={leaderStart.y} x2={leaderEnd.x} y2={leaderEnd.y} stroke={GOLD_DIM} strokeWidth={0.9} />
-            <circle cx={label.x} cy={label.y} r={17} fill="#14132b" stroke={GOLD_DIM} strokeWidth={0.8} />
+          <g
+            key={p.key}
+            data-planet={p.key}
+            role={onSelectPlanet ? 'button' : undefined}
+            tabIndex={onSelectPlanet ? 0 : undefined}
+            aria-label={onSelectPlanet ? `${p.name} — показать разбор` : undefined}
+            aria-pressed={onSelectPlanet ? isSelected : undefined}
+            onClick={onSelectPlanet ? () => onSelectPlanet(p.key) : undefined}
+            onKeyDown={onSelectPlanet ? (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onSelectPlanet(p.key);
+              }
+            } : undefined}
+            style={onSelectPlanet ? { cursor: 'pointer' } : undefined}
+          >
+            <title>{p.name} — показать разбор</title>
+            <line x1={leaderStart.x} y1={leaderStart.y} x2={leaderEnd.x} y2={leaderEnd.y} stroke={isSelected ? GOLD : GOLD_DIM} strokeWidth={isSelected ? 1.5 : 0.9} />
+            {isSelected && (
+              <circle cx={label.x} cy={label.y} r={25} fill="rgba(217,179,108,0.14)" stroke={GOLD} strokeOpacity={0.4} strokeWidth={1} />
+            )}
+            <circle cx={label.x} cy={label.y} r={17} fill={isSelected ? '#2c2447' : '#14132b'} stroke={isSelected ? GOLD : GOLD_DIM} strokeWidth={isSelected ? 2.2 : 0.8} />
             <text x={label.x} y={label.y} textAnchor="middle" dominantBaseline="central" fontSize={21} fill={GOLD} fontFamily={GLYPH_FONT}>
               {p.glyph}
             </text>
             {p.retrograde && p.key !== 'node' && (
               <text x={label.x + 15} y={label.y - 13} fontSize={11} fill="#e08a8a">R</text>
             )}
+            {onSelectPlanet && <circle cx={label.x} cy={label.y} r={29} fill="transparent" />}
           </g>
         );
       })}
@@ -142,5 +170,11 @@ export default function ChartWheel({ chart }: { chart: NatalChart }) {
         ✧
       </text>
     </svg>
+      {onSelectPlanet && (
+        <p className="mt-1 text-center text-xs text-muted-foreground">
+          Кружки планет на колесе кликабельны — нажми на любой, чтобы прочитать её разбор ниже
+        </p>
+      )}
+    </div>
   );
 }
