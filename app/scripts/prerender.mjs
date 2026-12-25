@@ -31,7 +31,7 @@ function articleTemplate(template, homeSeo, seo, headline, extraNodes = []) {
         inLanguage: 'ru',
         mainEntityOfPage: seo.url,
         datePublished: '2026-12-21',
-        dateModified: '2026-12-21',
+        dateModified: today,
         author: { '@type': 'Organization', name: 'Астра' },
         publisher: { '@type': 'Organization', name: 'Астра' },
       },
@@ -56,6 +56,8 @@ function faqJsonLd(faq, pageUrl) {
     inLanguage: 'ru',
   };
 }
+
+const today = new Date().toISOString().slice(0, 10);
 
 const vite = await createServer({
   mode: 'production',
@@ -114,7 +116,7 @@ try {
 
   // Sitemap собираем здесь, а не статичным файлом в public/ — иначе новые
   // программные страницы пришлось бы вносить вручную.
-  const lastmod = '2026-12-21';
+  const lastmod = today;
   const urls = [{ loc: SITE_URL, lastmod }, ...pages.map((page) => ({ loc: page.seo.url, lastmod }))];
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
     .map((u) => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n  </url>`)
