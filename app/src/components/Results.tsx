@@ -67,7 +67,9 @@ export default function Results({ chart, birth }: Props) {
 
       <ChartWheel chart={chart} />
 
-      <div className="grid gap-8 lg:grid-cols-2">
+      <Interpretation chart={chart} />
+
+      <div className="grid gap-8 border-t border-border pt-10 lg:grid-cols-2">
         <section className="min-w-0">
           <h3 className="mb-4 font-display text-2xl text-foreground">Планеты в знаках и домах</h3>
           <div className="overflow-x-auto rounded-xl border border-border">
@@ -133,8 +135,6 @@ export default function Results({ chart, birth }: Props) {
           )}
         </section>
       </div>
-
-      <Interpretation chart={chart} />
     </div>
   );
 }
