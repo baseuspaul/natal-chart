@@ -1,6 +1,7 @@
 import { ASPECTS_GUIDE_PATH, GUIDE_PATH, HOUSES_GUIDE_PATH, SYNASTRY_GUIDE_PATH } from '@/lib/seo';
 import { PLANET_SIGN_PAGES, planetSignFaq, type PlanetSignPageData } from '@/lib/planetSignPages';
 import { GLYPH_FONT, SIGNS, SIGNS_PREP } from '@/lib/zodiac';
+import { getPlanetSignDeep } from '@/lib/texts/planetSignDeep';
 
 const articleSection = 'grid gap-4 text-base leading-relaxed text-foreground/90';
 const articleHeading = 'font-display text-2xl text-primary sm:text-3xl';
@@ -12,6 +13,7 @@ export default function PlanetSignPage({ page }: { page: PlanetSignPageData }) {
   const namePrep = SIGNS_PREP[signIndex];
   const planetName = planet.name === 'Асцендент' ? 'Асцендент' : planet.name;
   const text = planet.texts[signIndex];
+  const deep = getPlanetSignDeep(planet.key, signIndex);
   const faq = planetSignFaq(page);
 
   const samePlanet = PLANET_SIGN_PAGES.filter((p) => p.planet.key === planet.key);
@@ -44,32 +46,82 @@ export default function PlanetSignPage({ page }: { page: PlanetSignPageData }) {
             <section className={articleSection}>
               <h2 className={articleHeading}>Как проявляется {planet.name} в {namePrep}</h2>
               <p className="rounded-xl border border-primary/40 bg-card p-5 text-lg leading-relaxed text-foreground">{text}</p>
-              <p>
-                Планета в знаке — это не событие, а настройка. Она описывает привычный способ, которым
-                человек проживает тему {planet.name === 'Асцендент' ? 'самоподачи' : planet.name.toLowerCase()}: что для него естественно,
-                что требует усилий и где лежит его личный ресурс. Одинаковое положение у двух людей
-                будет выглядеть по-разному — вся остальная карта подстраивает общий сюжет под конкретную жизнь.
-              </p>
             </section>
 
-            <section className={articleSection}>
-              <h2 className={articleHeading}>Как смотреть это положение вместе с остальной картой</h2>
-              <p>
-                Знак отвечает на вопрос «как?», дом — на вопрос «где?». Чтобы картина стала точнее,
-                смотри, в каком доме стоит {planetName.toLowerCase()}, какие аспекты она образует
-                и что показывает управитель знака. Дом подскажет сферу жизни, где тема звучит
-                громче всего, а аспекты — с кем внутри личности она вступает в диалог.
-              </p>
-              <p>
-                Для общей картины полезно начать с
-                <a href={GUIDE_PATH} className={`ml-1 ${linkStyle}`}>основ натальной карты</a>,
-                затем разобраться с
-                <a href={HOUSES_GUIDE_PATH} className={`ml-1 ${linkStyle}`}>домами</a>
-                и <a href={ASPECTS_GUIDE_PATH} className={linkStyle}>аспектами</a>.
-                А если вопрос про двоих — читай про
-                <a href={SYNASTRY_GUIDE_PATH} className={`ml-1 ${linkStyle}`}>совместимость по натальной карте</a>.
-              </p>
-            </section>
+            {deep ? (
+              <>
+                <section className={articleSection}>
+                  <h2 className={articleHeading}>В чём сила {planet.name} в {namePrep}</h2>
+                  <p>{deep.strength}</p>
+                </section>
+
+                <section className={articleSection}>
+                  <h2 className={articleHeading}>Где возникают сложности</h2>
+                  <p>{deep.challenge}</p>
+                </section>
+
+                <section className={articleSection}>
+                  <h2 className={articleHeading}>{planet.name} в {namePrep} в отношениях</h2>
+                  <p>{deep.love}</p>
+                </section>
+
+                <section className={articleSection}>
+                  <h2 className={articleHeading}>В работе и делах</h2>
+                  <p>{deep.work}</p>
+                </section>
+
+                <section className="rounded-2xl border border-primary/40 bg-card/80 p-6 sm:p-7">
+                  <div className="grid gap-3 text-base leading-relaxed text-foreground/90">
+                    <h2 className={articleHeading}>Что с этим делать</h2>
+                    <p>{deep.advice}</p>
+                  </div>
+                </section>
+
+                <section className={articleSection}>
+                  <h2 className={articleHeading}>Знак, дом и аспекты: как читать точнее</h2>
+                  <p>
+                    Знак отвечает на вопрос «как?», дом — «где?». Дом, в котором стоит эта точка,
+                    покажет сферу жизни, где тема звучит громче всего, а аспекты — с какими другими
+                    частями личности она взаимодействует. Полезно начать с
+                    <a href={GUIDE_PATH} className={`ml-1 ${linkStyle}`}>основ натальной карты</a>,
+                    затем разобраться с
+                    <a href={HOUSES_GUIDE_PATH} className={`ml-1 ${linkStyle}`}>домами</a>
+                    и <a href={ASPECTS_GUIDE_PATH} className={linkStyle}>аспектами</a>, а для двоих —
+                    <a href={SYNASTRY_GUIDE_PATH} className={`ml-1 ${linkStyle}`}>с совместимостью карт</a>.
+                  </p>
+                </section>
+              </>
+            ) : (
+              <>
+                <section className={articleSection}>
+                  <p>
+                    Планета в знаке — это не событие, а настройка. Она описывает привычный способ, которым
+                    человек проживает тему {planet.name === 'Асцендент' ? 'самоподачи' : planet.name.toLowerCase()}: что для него естественно,
+                    что требует усилий и где лежит его личный ресурс. Одинаковое положение у двух людей
+                    будет выглядеть по-разному — вся остальная карта подстраивает общий сюжет под конкретную жизнь.
+                  </p>
+                </section>
+
+                <section className={articleSection}>
+                  <h2 className={articleHeading}>Как смотреть это положение вместе с остальной картой</h2>
+                  <p>
+                    Знак отвечает на вопрос «как?», дом — на вопрос «где?». Чтобы картина стала точнее,
+                    смотри, в каком доме стоит {planetName.toLowerCase()}, какие аспекты она образует
+                    и что показывает управитель знака. Дом подскажет сферу жизни, где тема звучит
+                    громче всего, а аспекты — с кем внутри личности она вступает в диалог.
+                  </p>
+                  <p>
+                    Для общей картины полезно начать с
+                    <a href={GUIDE_PATH} className={`ml-1 ${linkStyle}`}>основ натальной карты</a>,
+                    затем разобраться с
+                    <a href={HOUSES_GUIDE_PATH} className={`ml-1 ${linkStyle}`}>домами</a>
+                    и <a href={ASPECTS_GUIDE_PATH} className={linkStyle}>аспектами</a>.
+                    А если вопрос про двоих — читай про
+                    <a href={SYNASTRY_GUIDE_PATH} className={`ml-1 ${linkStyle}`}>совместимость по натальной карте</a>.
+                  </p>
+                </section>
+              </>
+            )}
 
             <section className={articleSection}>
               <h2 className={articleHeading}>Частые вопросы</h2>

@@ -13,6 +13,7 @@ import { NEPTUNE_IN_SIGN, NODE_IN_SIGN, PLUTO_IN_SIGN, URANUS_IN_SIGN } from './
 import { PLANET_ROLES } from './interpretations';
 import { SIGNS, SIGNS_PREP } from './zodiac';
 import { SITE_URL } from './seo';
+import { getPlanetSignDeep } from './texts/planetSignDeep';
 
 // URL-слаги знаков: /venera-v-skorpione/.
 export const SIGN_SLUGS = [
@@ -58,13 +59,14 @@ export interface PlanetSignPageData {
 
 function buildPages(): PlanetSignPageData[] {
   return PLANET_SIGN_PLANETS.flatMap((planet) =>
-    SIGNS.map((sign, signIndex) => {
+    SIGNS.map((_, signIndex) => {
       const path = `/${planet.slug}-v-${SIGN_SLUGS[signIndex]}/`;
       const namePrep = SIGNS_PREP[signIndex];
       const title = `${planet.name} в ${namePrep}: значение в натальной карте — Астра`;
-      const description =
-        `${planet.name} в ${namePrep} в натальной карте: что это значит для ${PLANET_ROLES[planet.key]}. ` +
-        'Разбор простым языком и бесплатный расчёт своей карты.';
+      const description = getPlanetSignDeep(planet.key, signIndex)
+        ? `${planet.name} в ${namePrep} в натальной карте: сильные стороны, сложности, отношения и работа простым языком. Бесплатный расчёт своей карты.`
+        : `${planet.name} в ${namePrep} в натальной карте: что это значит для ${PLANET_ROLES[planet.key]}. ` +
+          'Разбор простым языком и бесплатный расчёт своей карты.';
       return {
         planet,
         signIndex,
@@ -72,7 +74,7 @@ function buildPages(): PlanetSignPageData[] {
         title,
         description,
         ogTitle: `${planet.name} в ${namePrep} в натальной карте`,
-        ogDescription: `Что даёт положение ${planet.name === 'Асцендент' ? 'Асцендента' : planet.name} в знаке ${sign.name}: разбор простым языком и бесплатный расчёт.`,
+        ogDescription: `${planet.name} в ${namePrep} в натальной карте: разбор простым языком и бесплатный расчёт.`,
         url: new URL(path, SITE_URL).href,
       };
     }),
@@ -96,6 +98,16 @@ export function planetSignPath(planetKey: string, signIndex: number): string | n
 /** FAQ страницы «планета в знаке» (в разметке и в JSON-LD для пререндера). */
 export function planetSignFaq(page: PlanetSignPageData): { q: string; a: string }[] {
   const { planet, signIndex } = page;
+  const deep = getPlanetSignDeep(planet.key, signIndex);
+  if (deep) {
+    return [
+      ...deep.faq,
+      {
+        q: `Как узнать, где стоит ${planet.name === 'Асцендент' ? 'Асцендент' : planet.name} в моей натальной карте?`,
+        a: `Рассчитай натальную карту по дате, времени и городу рождения — «Астра» покажет положение всех планет в знаках и домах бесплатно и без регистрации, прямо в браузере.`,
+      },
+    ];
+  }
   const namePrep = SIGNS_PREP[signIndex];
   const signName = SIGNS[signIndex].name;
   const planetName = planet.name === 'Асцендент' ? 'Асцендент' : planet.name;

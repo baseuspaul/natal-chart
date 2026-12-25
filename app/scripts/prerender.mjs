@@ -96,7 +96,7 @@ try {
         ogDescription: page.ogDescription,
         url: page.url,
       },
-      headline: `${page.planet.name} в знаке: значение в натальной карте`,
+      headline: page.title.split(' — ')[0],
       props: { page },
       faq: planetSignFaq(page),
     })),
