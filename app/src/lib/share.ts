@@ -22,13 +22,21 @@ export function birthFromParams(params: URLSearchParams): BirthData | null {
   const d = params.get('d');
   const name = params.get('c');
   const tz = params.get('tz');
-  const lat = Number(params.get('lat'));
-  const lng = Number(params.get('lng'));
-  if (!d || !name || !tz || !Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+  const latRaw = params.get('lat');
+  const lngRaw = params.get('lng');
+  // Отсутствующие или пустые координаты не считаем нулём: иначе Number(null)=0 давал бы (0, 0).
+  if (!d || !name || !tz || latRaw === null || lngRaw === null || latRaw.trim() === '' || lngRaw.trim() === '') return null;
+  const lat = Number(latRaw);
+  const lng = Number(lngRaw);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+  if (Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d);
   if (!match) return null;
   const [year, month, day] = [Number(match[1]), Number(match[2]), Number(match[3])];
   if (year < 1800 || year > 2400 || month < 1 || month > 12 || day < 1 || day > 31) return null;
+  // Календарная дата: 31 февраля или 31 апреля не существует — JS иначе молча перекидывает на следующий месяц.
+  const probe = new Date(Date.UTC(year, month - 1, day));
+  if (probe.getUTCFullYear() !== year || probe.getUTCMonth() !== month - 1 || probe.getUTCDate() !== day) return null;
   try {
     // Проверяем, что таймзона валидна для Intl.
     new Intl.DateTimeFormat('ru', { timeZone: tz });

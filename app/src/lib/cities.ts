@@ -22,7 +22,7 @@ function loadCities(): Promise<City[]> {
         return r.json() as Promise<CityRow[]>;
       })
       .then((rows) =>
-        rows.map(([name, region, lat, lng, tz, population, _admin1, alt]) => ({
+        rows.map(([name, region, lat, lng, tz, population, , alt]) => ({
           name,
           region,
           lat,
@@ -31,7 +31,12 @@ function loadCities(): Promise<City[]> {
           population,
           alt,
         })),
-      );
+      )
+      .catch((error) => {
+        // Не кэшируем отклонённый промис: после сбоя сети пользователь может повторить попытку.
+        citiesPromise = null;
+        throw error;
+      });
   }
   return citiesPromise;
 }

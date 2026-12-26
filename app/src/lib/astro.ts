@@ -9,7 +9,14 @@ let swePromise: Promise<SwissEph> | null = null;
 export function getSwe(): Promise<SwissEph> {
   if (!swePromise) {
     const swe = new SwissEph();
-    swePromise = swe.initSwissEph().then(() => swe);
+    swePromise = swe.initSwissEph()
+      .then(() => swe)
+      .catch((error) => {
+        // Сбрасываем rejected-инициализацию: следующий расчёт запускает initSwissEph заново,
+        // иначе один сбой загрузки WASM ломал бы все расчёты до перезагрузки страницы.
+        swePromise = null;
+        throw error;
+      });
   }
   return swePromise;
 }
